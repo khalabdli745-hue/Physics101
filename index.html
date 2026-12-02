@@ -3774,7 +3774,7 @@ addEventListener('resize',()=>{if(window.__bfVH&&window.__bfVH.w===Math.round(in
 (function(){const H=document.documentElement,B=document.body;let real=false,pushed=false;
 const L1='⛶',L2='🗗';
 const fitB=()=>[60,250,600].forEach(t=>setTimeout(()=>{try{window.__boardFit&&__boardFit()}catch(e){}},t));
-function lbl(){const on=H.classList.contains('wFS');document.querySelectorAll('.wFsBtn').forEach(b=>{b.textContent=on?L2:L1;b.title=on?'خروج من ملء الشاشة':'ملء الشاشة';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',on)})}
+function lbl(){const on=H.classList.contains('wFS');document.querySelectorAll('.wFsBtn').forEach(b=>{/*fsLbl81: المدرب 1 ديسمبر: الزر يكتب نصه وعناوينه عند تغيرها فقط، لأن الكتابة في كل مرة كانت تعيد تشغيل المراقب في كل إطار فتبطئ التجارب على الأجهزة الضعيفة*/const tx=on?L2:L1,ti=on?'خروج من ملء الشاشة':'ملء الشاشة',pr=String(on);if(b.textContent!==tx)b.textContent=tx;if(b.title!==ti)b.title=ti;if(b.getAttribute('aria-label')!==ti)b.setAttribute('aria-label',ti);if(b.getAttribute('aria-pressed')!==pr)b.setAttribute('aria-pressed',pr)})}
 function enter(keep){const lab=H.classList.contains('tLab');H.classList.add('wFS');if(lab)B.classList.add('labFS');
  try{const r=H.requestFullscreen||H.webkitRequestFullscreen;if(r&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){real=true;const p=r.call(H);if(p&&p.catch)p.catch(()=>{real=false})}}catch(e){real=false}
  if(!lab&&!pushed){try{history.pushState({wFS:1},'');pushed=true}catch(e){}}
